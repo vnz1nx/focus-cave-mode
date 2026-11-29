@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "Modo Caverna — Foco",
+  "version": "1.0.0",
+  "description": "Bloqueia Shorts, dopamina barata e distrações no YouTube e redes sociais para manter foco total em aprendizado.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Modo Caverna — Foco",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://www.youtube.com/*",
+    "*://youtube.com/*",
+    "*://m.youtube.com/*",
+    "*://*.instagram.com/*",
+    "*://*.tiktok.com/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.twitch.tv/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://youtube.com/*",
+        "*://m.youtube.com/*"
+      ],
+      "css": [
+        "content/youtube-focus.css"
+      ],
+      "js": [
+        "shared/defaults.js",
+        "content/youtube-focus.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.instagram.com/*",
+        "*://*.tiktok.com/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.twitch.tv/*"
+      ],
+      "js": [
+        "shared/defaults.js",
+        "content/site-blocker.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

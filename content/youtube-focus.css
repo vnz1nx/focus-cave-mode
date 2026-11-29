@@ -1,0 +1,363 @@
+/* ============================================================
+   Modo Caverna — Foco (YouTube)
+   Regras aplicadas apenas quando html.mc-active está presente
+   ============================================================ */
+
+/* 1. Remoção total de Shorts */
+html.mc-active.mc-block-shorts ytd-reel-shelf-renderer,
+html.mc-active.mc-block-shorts ytd-rich-shelf-renderer[is-shorts],
+html.mc-active.mc-block-shorts ytd-shorts,
+html.mc-active.mc-block-shorts ytm-shorts-lockup-view-model,
+html.mc-active.mc-block-shorts ytm-shorts-lockup-view-model-v2,
+html.mc-active.mc-block-shorts grid-shelf-view-model:has(a[href*="/shorts/"]),
+html.mc-active.mc-block-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.mc-active.mc-block-shorts ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+html.mc-active.mc-block-shorts ytd-rich-item-renderer:has(a[href*="/shorts/"]),
+html.mc-active.mc-block-shorts ytd-video-renderer:has(a[href*="/shorts/"]),
+html.mc-active.mc-block-shorts ytd-compact-video-renderer:has(a[href*="/shorts/"]),
+html.mc-active.mc-block-shorts yt-lockup-view-model:has(a[href*="/shorts/"]),
+html.mc-active.mc-block-shorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.mc-active.mc-block-shorts ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html.mc-active.mc-block-shorts ytd-guide-entry-renderer:has(a[href="/shorts"]),
+html.mc-active.mc-block-shorts ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),
+html.mc-active.mc-block-shorts yt-tab-shape[tab-title="Shorts"],
+html.mc-active.mc-block-shorts ytd-rich-shelf-renderer:has(a[href*="/playables"]),
+html.mc-active.mc-block-shorts ytd-guide-entry-renderer:has(a[href*="/playables"]) {
+  display: none !important;
+}
+
+/* 2. Substituição da Home pelo Painel Modo Caverna */
+html.mc-active.mc-replace-home[data-mc-page="home"] ytd-browse[page-subtype="home"],
+html.mc-active.mc-replace-home[data-mc-page="home"] ytm-browse {
+  display: none !important;
+}
+
+/* 3. Recomendações laterais na página do vídeo */
+html.mc-active.mc-hide-sidebar[data-mc-page="watch"] #secondary #related,
+html.mc-active.mc-hide-sidebar[data-mc-page="watch"] ytd-watch-next-secondary-results-renderer,
+html.mc-active.mc-hide-sidebar[data-mc-page="watch"] ytm-item-section-renderer[section-identifier="related-items"] {
+  display: none !important;
+}
+
+/* 4. Comentários */
+html.mc-active.mc-hide-comments[data-mc-page="watch"] #comments,
+html.mc-active.mc-hide-comments[data-mc-page="watch"] ytd-comments {
+  display: none !important;
+}
+
+/* 5. Endscreen / cards finais / próximo vídeo */
+html.mc-active.mc-hide-endscreen .ytp-ce-element,
+html.mc-active.mc-hide-endscreen .ytp-endscreen-content,
+html.mc-active.mc-hide-endscreen .ytp-autonav-endscreen-upnext-container,
+html.mc-active.mc-hide-endscreen .ytp-upnext,
+html.mc-active.mc-hide-endscreen .ytp-suggestion-set {
+  display: none !important;
+}
+
+/* 6. Notificações no topo */
+html.mc-active.mc-hide-notifications ytd-notification-topbar-button-renderer {
+  display: none !important;
+}
+
+/* 7. Vídeos ocultados pelo filtro de aprendizado */
+html.mc-active.mc-filter-learning:not(.mc-reveal-filtered) .mc-filtered-video {
+  display: none !important;
+}
+
+html.mc-active.mc-filter-learning.mc-reveal-filtered .mc-filtered-video {
+  opacity: 0.48 !important;
+  outline: 1px dashed rgba(245, 158, 11, 0.45) !important;
+  border-radius: 10px !important;
+  transition: opacity 0.15s ease;
+}
+
+html.mc-active.mc-filter-learning.mc-reveal-filtered .mc-filtered-video:hover {
+  opacity: 0.92 !important;
+}
+
+/* ============================================================
+   Painel Modo Caverna (Home do YouTube)
+   ============================================================ */
+#mc-home-panel {
+  position: relative;
+  z-index: 20;
+  max-width: 820px;
+  margin: 84px auto 48px;
+  padding: 28px 24px 32px;
+  background: #10141b;
+  color: #f3f4f6;
+  border: 1px solid #242c3a;
+  border-radius: 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+#mc-home-panel * {
+  box-sizing: border-box;
+}
+
+.mc-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mc-panel-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mc-panel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.mc-panel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.mc-panel-timer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.mc-panel-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+.mc-panel-subtitle {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9ca3af;
+}
+
+.mc-alert-blocked {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #fde68a;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mc-search-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.mc-search-input {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #30394a;
+  background: #0b0e14;
+  color: #f9fafb;
+  font-size: 15px;
+  outline: none;
+}
+
+.mc-search-input:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+}
+
+.mc-search-btn {
+  height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mc-search-btn:hover {
+  background: #b45309;
+}
+
+.mc-section-label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.mc-shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.mc-shortcut-btn {
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid #262f3e;
+  background: #161b24;
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mc-shortcut-btn:hover {
+  border-color: #f59e0b;
+  background: #1c222e;
+}
+
+.mc-channels-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 22px;
+}
+
+.mc-channel-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #2a3444;
+  background: #141923;
+  color: #d1d5db;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mc-channel-chip:hover {
+  border-color: #4ade80;
+  color: #f9fafb;
+}
+
+.mc-panel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #1f2633;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.mc-panel-stats {
+  display: flex;
+  gap: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ============================================================
+   Banner de filtro nos resultados de busca
+   ============================================================ */
+#mc-search-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 16px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #121720;
+  border: 1px solid #2a3344;
+  color: #e5e7eb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+}
+
+.mc-search-banner-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mc-search-banner-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.mc-search-banner-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: #f3f4f6;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mc-search-banner-btn:hover {
+  border-color: #f59e0b;
+}
+
+/* ============================================================
+   Botão "+ Liberar canal" na página do vídeo (/watch)
+   ============================================================ */
+#mc-allow-channel-btn {
+  margin-left: 10px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#mc-allow-channel-btn:hover {
+  background: rgba(245, 158, 11, 0.24);
+}
+
+#mc-allow-channel-btn.mc-is-allowed {
+  border-color: rgba(34, 197, 94, 0.5);
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}

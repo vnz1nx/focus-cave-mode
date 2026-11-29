@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Modo Caverna — Foco</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand-row">
+      <div class="brand-info">
+        <img class="brand-icon" src="../icons/icon-48.png" alt="" width="28" height="28">
+        <div>
+          <h1 class="brand-title">Modo Caverna</h1>
+          <p class="brand-sub">Anti-dopamina barata · Foco em aprendizado</p>
+        </div>
+      </div>
+      <span id="status-pill" class="status-pill">Desligado</span>
+    </div>
+
+    <div id="timer-banner" class="timer-banner" hidden>
+      <span id="timer-label" class="timer-label">Bloco ativo</span>
+      <strong id="timer-countdown" class="timer-countdown">--:--</strong>
+    </div>
+
+    <button id="toggle-main-btn" class="main-btn" type="button">
+      Ativar Modo Caverna
+    </button>
+
+    <div class="presets-row" role="group" aria-label="Ativar com temporizador">
+      <button class="preset-btn" type="button" data-minutes="25" data-label="Almoço 25m">Almoço 25m</button>
+      <button class="preset-btn" type="button" data-minutes="80" data-label="Manhã 1h20">Manhã 1h20</button>
+      <button class="preset-btn" type="button" data-minutes="150" data-label="Bloco 2h30">Bloco 2h30</button>
+      <button class="preset-btn" type="button" data-minutes="0" data-label="Sem limite">Sem limite</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Seções de configuração">
+    <button id="tab-protecao" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-protecao">
+      Proteção
+    </button>
+    <button id="tab-listas" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-listas">
+      Canais e Temas
+    </button>
+  </nav>
+
+  <main class="content">
+    <section id="panel-protecao" class="tab-panel" role="tabpanel" aria-labelledby="tab-protecao">
+      <div class="stats-grid" aria-label="Estatísticas de hoje">
+        <div class="stat-card">
+          <span id="stat-shorts" class="stat-value">0</span>
+          <span class="stat-label">Shorts hoje</span>
+        </div>
+        <div class="stat-card">
+          <span id="stat-videos" class="stat-value">0</span>
+          <span class="stat-label">Filtrados hoje</span>
+        </div>
+        <div class="stat-card">
+          <span id="stat-sites" class="stat-value">0</span>
+          <span class="stat-label">Sites hoje</span>
+        </div>
+      </div>
+
+      <div class="switches-list">
+        <label class="switch-row">
+          <span class="switch-text">
+            <strong>Bloquear Shorts</strong>
+            <small>Remove feed, prateleiras e redireciona /shorts</small>
+          </span>
+          <input type="checkbox" role="switch" class="mc-switch" data-option="blockShorts">
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-text">
+            <strong>Painel de Foco na Home</strong>
+            <small>Troca o feed do YouTube por busca e atalhos de estudo</small>
+          </span>
+          <input type="checkbox" role="switch" class="mc-switch" data-option="replaceHome">
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-text">
+            <strong>Só vídeos de aprendizado</strong>
+            <small>Filtra busca e sugestões por temas e canais liberados</small>
+          </span>
+          <input type="checkbox" role="switch" class="mc-switch" data-option="filterLearningOnly">
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-text">
+            <strong>Ocultar recomendações laterais</strong>
+            <small>Remove a barra lateral na página do vídeo</small>
+          </span>
+          <input type="checkbox" role="switch" class="mc-switch" data-option="hideSidebar">
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-text">
+            <strong>Ocultar comentários</strong>
+            <small>Evita distração abaixo do player</small>
+          </span>
+          <input type="checkbox" role="switch" class="mc-switch" data-option="hideComments">
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-text">
+            <strong>Cortar cards finais e autoplay</strong>
+            <small>Impede emendar vídeo atrás de vídeo</small>
+          </span>
+          <input type="checkbox" role="switch" class="mc-switch" data-option="hideEndscreen">
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-text">
+            <strong>Ocultar notificações (sininho)</strong>
+            <small>Remove o contador vermelho no topo do YouTube</small>
+          </span>
+          <input type="checkbox" role="switch" class="mc-switch" data-option="hideNotifications">
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-text">
+            <strong>Ocultar vídeos ultracurtos (&lt; 2 min)</strong>
+            <small>Corta clipes rápidos fora dos canais liberados</small>
+          </span>
+          <input type="checkbox" role="switch" class="mc-switch" data-option="hideShortVideos">
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-text">
+            <strong>Bloquear Instagram, TikTok, X e Twitch</strong>
+            <small>Mostra tela de foco enquanto o modo estiver ativo</small>
+          </span>
+          <input type="checkbox" role="switch" class="mc-switch" data-option="blockDistractionSites">
+        </label>
+      </div>
+    </section>
+
+    <section id="panel-listas" class="tab-panel" role="tabpanel" aria-labelledby="tab-listas" hidden>
+      <div class="list-block">
+        <h2 class="list-title">Canais sempre liberados</h2>
+        <p class="list-desc">Vídeos destes canais sempre passam no filtro (também dá para liberar na página do vídeo).</p>
+        <form class="add-form" data-list="allowedChannels">
+          <input type="text" class="add-input" placeholder="Ex.: Curso em Vídeo, Fabio Akita..." aria-label="Adicionar canal liberado">
+          <button type="submit" class="add-btn">Adicionar</button>
+        </form>
+        <div id="chips-allowedChannels" class="chips-wrap"></div>
+      </div>
+
+      <div class="list-block">
+        <h2 class="list-title">Palavras-chave de aprendizado</h2>
+        <p class="list-desc">Títulos ou canais com estes termos ficam visíveis no YouTube.</p>
+        <form class="add-form" data-list="learningKeywords">
+          <input type="text" class="add-input" placeholder="Ex.: auditoria, kubernetes, contabilidade..." aria-label="Adicionar tema de aprendizado">
+          <button type="submit" class="add-btn">Adicionar</button>
+        </form>
+        <div id="chips-learningKeywords" class="chips-wrap"></div>
+      </div>
+
+      <div class="list-block">
+        <h2 class="list-title">Lista negra anti-isca</h2>
+        <p class="list-desc">Vídeos com estes termos no título são bloqueados automaticamente.</p>
+        <form class="add-form" data-list="blockedKeywords">
+          <input type="text" class="add-input" placeholder="Ex.: react, cortes, gameplay..." aria-label="Adicionar palavra bloqueada">
+          <button type="submit" class="add-btn">Adicionar</button>
+        </form>
+        <div id="chips-blockedKeywords" class="chips-wrap"></div>
+      </div>
+
+      <div class="reset-row">
+        <button id="reset-defaults-btn" class="reset-btn" type="button">Restaurar listas e opções padrão</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
