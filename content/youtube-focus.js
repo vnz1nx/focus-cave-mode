@@ -405,15 +405,21 @@
     updateSearchBanner();
   }
 
-  function scheduleFilter() {
-    if (filterScheduled) return;
+  let filterTimer = null;
+
+  function scheduleFilter(delayMs = 220) {
+    if (filterScheduled || document.hidden) return;
     filterScheduled = true;
-    requestAnimationFrame(async () => {
-      filterScheduled = false;
-      await runVideoFilter();
-      injectAllowChannelButton();
-      disableAutoplayIfNeeded();
-    });
+    filterTimer = setTimeout(() => {
+      filterTimer = null;
+      requestAnimationFrame(async () => {
+        filterScheduled = false;
+        if (document.hidden) return;
+        await runVideoFilter();
+        injectAllowChannelButton();
+        disableAutoplayIfNeeded();
+      });
+    }, delayMs);
   }
 
   function disableAutoplayIfNeeded() {
@@ -494,31 +500,61 @@
     scheduleFilter();
   }
 
+  function syncObserverState() {
+    const active = isEffectivelyEnabled(currentState);
+    if (!active) {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      if (filterTimer) {
+        clearTimeout(filterTimer);
+        filterTimer = null;
+        filterScheduled = false;
+      }
+      return;
+    }
+    startObserver();
+  }
+
   function applyState(newState) {
     currentState = mergeWithDefaults(newState);
     if (redirectShortsIfNeeded()) return;
     applyRootClasses();
     renderHomePanel();
-    scheduleFilter();
+    syncObserverState();
+    scheduleFilter(60);
   }
 
   function startObserver() {
-    if (observer || !document.documentElement) return;
-    observer = new MutationObserver(() => {
+    const target = document.body || document.documentElement;
+    if (observer || !target || !isEffectivelyEnabled(currentState)) return;
+    observer = new MutationObserver((mutations) => {
+      if (document.hidden) return;
       if (location.href !== lastUrl) {
         lastUrl = location.href;
         handleRouteChange();
         return;
       }
-      if (isEffectivelyEnabled(currentState)) {
-        if (getPageType() === 'home' && currentState.options.replaceHome && !document.getElementById('mc-home-panel')) {
-          renderHomePanel();
-        }
-        scheduleFilter();
+      if (!isEffectivelyEnabled(currentState)) {
+        syncObserverState();
+        return;
       }
+      let hasAddedNodes = false;
+      for (const m of mutations) {
+        if (m.addedNodes && m.addedNodes.length > 0) {
+          hasAddedNodes = true;
+          break;
+        }
+      }
+      if (!hasAddedNodes) return;
+      if (getPageType() === 'home' && currentState.options.replaceHome && !document.getElementById('mc-home-panel')) {
+        renderHomePanel();
+      }
+      scheduleFilter();
     });
 
-    observer.observe(document.documentElement, {
+    observer.observe(target, {
       childList: true,
       subtree: true
     });

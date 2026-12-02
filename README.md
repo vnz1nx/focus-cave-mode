@@ -19,3 +19,11 @@ Extensão leve e sem dependências externas criada para cortar **dopamina barata
 5. Fixe o ícone **Modo Caverna — Foco** na barra superior do Chrome para ativar em 1 clique.
 
 > **Observação:** o YouTube Music (`music.youtube.com`) foi mantido fora do bloqueio para você poder ouvir música instrumental/foco sem interferência.
+
+---
+
+## Propriedade Intelectual e Direitos Autorais
+
+**Copyright © 2026 Marcos Vinicius Goncalves Piedade (vnz1nxz). Todos os direitos reservados.**
+
+Todo o código-fonte, arquitetura, design, interface e ativos originais deste projeto são de propriedade intelectual exclusiva de **Marcos Vinicius Goncalves Piedade (vnz1nxz)**. É proibida a cópia, redistribuição, modificação ou uso comercial/não comercial por terceiros sem autorização prévia e por escrito do titular. Consulte o arquivo [LICENSE](./LICENSE) para os termos completos.

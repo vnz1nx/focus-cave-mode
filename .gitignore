@@ -4,3 +4,7 @@ _metadata/
 *.zip
 __pycache__/
 .DS_Store
+
+# Proteção adicional (contexto/segredos)
+.env
+.env.*
