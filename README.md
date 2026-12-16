@@ -4,6 +4,11 @@
 
 ![Preview de focus-cave-mode](./docs/preview.png)
 
+| Whitelist de Canais & Filtro Semântico | Painel de Foco na Home do YouTube |
+| :---: | :---: |
+| ![Whitelist de Canais & Filtro Semântico](./docs/preview-2.png) | ![Painel de Foco na Home do YouTube](./docs/preview-3.png) |
+
+
 Extensão leve para navegadores Chromium (**Manifest V3**, sem dependências externas) criada para eliminar distrações digitais durante blocos de estudo e trabalho profundo.
 
 ## O que é
