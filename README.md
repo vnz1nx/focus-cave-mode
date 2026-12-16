@@ -1,5 +1,9 @@
 # Modo Caverna — Foco (Extensão Chrome MV3)
 
+**Download rápido (Release):** [Baixar v1.0.0 (.zip)](https://github.com/vnz1nx/focus-cave-mode/releases/latest)
+
+![Preview de focus-cave-mode](./docs/preview.png)
+
 Extensão leve para navegadores Chromium (**Manifest V3**, sem dependências externas) criada para eliminar distrações digitais durante blocos de estudo e trabalho profundo.
 
 ## O que é
@@ -42,6 +46,12 @@ Ao estudar ou trabalhar usando o YouTube como fonte de aulas e conteúdo técnic
 - `content/site-blocker.js` — Bloqueio de redes sociais distrativas.
 - `popup/` — Interface de ativação rápida, presets e gestão da whitelist.
 - `shared/defaults.js` — Configurações padrão e palavras-chave de filtro.
+
+## Decisões Técnicas & Aprendizados
+
+- **Injeção em `document_start` (`manifest.json`):** aplicar o CSS de ocultação antes da primeira pintura do YouTube evita o *flash* de Shorts e recomendações na tela.
+- **Service Worker + `chrome.alarms` em vez de `setInterval`:** respeita o ciclo de vida efêmero do Manifest V3, garantindo que os timers de estudo (`Almoço 25m`, `Manhã 1h20`, `Bloco 2h30`) nunca parem quando o popup é fechado.
+- **Exceção explícita para `music.youtube.com`:** decisões de UX baseadas em uso real preservam trilhas instrumentais de foco sem abrir brecha para vídeos distrativos.
 
 ---
 
